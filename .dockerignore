@@ -1,0 +1,11 @@
+node_modules
+client/node_modules
+dist
+client/dist
+.env
+.git
+.github
+*.log
+coverage
+tests
+.vitest

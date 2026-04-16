@@ -1,0 +1,1 @@
+const E={FULL_TIME:"Full-Time",PART_TIME:"Part-Time",CONTRACT:"Contract",INTERN:"Intern",VOLUNTEER:"Volunteer"},I={BEGINNER:"default",INTERMEDIATE:"info",ADVANCED:"primary",EXPERT:"success"},T={BEGINNER:"Beginner",INTERMEDIATE:"Intermediate",ADVANCED:"Advanced",EXPERT:"Expert"},e=25;export{e as D,E,I as S,T as a};

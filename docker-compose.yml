@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: forge-hr-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4004}:4004"
+    environment:
+      NODE_ENV: production
+      PORT: 4004
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/forge_hr
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-in-production}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:4004}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LATE_THRESHOLD_MINUTES: ${LATE_THRESHOLD_MINUTES:-15}
+      OVERTIME_THRESHOLD_HOURS: ${OVERTIME_THRESHOLD_HOURS:-8}
+      MAX_CARRY_FORWARD_DAYS: ${MAX_CARRY_FORWARD_DAYS:-5}
+      DEFAULT_WORK_START_TIME: ${DEFAULT_WORK_START_TIME:-09:00}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+
+  db:
+    image: postgres:16-alpine
+    container_name: forge-hr-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: forge_hr
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5436}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d forge_hr"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+  uploads:

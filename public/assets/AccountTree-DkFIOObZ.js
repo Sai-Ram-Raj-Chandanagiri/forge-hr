@@ -1,0 +1,1 @@
+import{j as o}from"./index-CXnyirhL.js";import{c as t}from"./listItemTextClasses-5tN4xpfr.js";const r=t(o.jsx("path",{d:"M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"}),"AccountTree");export{r as A};
